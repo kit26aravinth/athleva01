@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATHLEVA — Discover. Compete. Learn. Achieve.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var seen = false;
+        try { seen = sessionStorage.getItem('athleva_splash_seen') === '1'; } catch (e) {}
+        if (reduced || seen) {
+          document.documentElement.classList.add('athleva-no-splash');
+        } else {
+          document.documentElement.classList.add('athleva-splash-lock');
+        }
+      })();
+    </script>
+    <style>
+      html.athleva-splash-lock, html.athleva-splash-lock body { overflow: hidden !important; height: 100%; }
+      html.athleva-no-splash #athleva-splash { display: none !important; }
+      #athleva-splash {
+        position: fixed; inset: 0; z-index: 99999; display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        background: radial-gradient(circle at 50% 42%, #0d1033 0%, #03041a 72%);
+        padding: 24px; user-select: none; will-change: transform, opacity;
+        transition: transform 0.75s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.65s ease;
+      }
+      #athleva-splash.is-leaving { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+      .athleva-skip {
+        position: absolute; top: 18px; right: 18px; background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(154,163,255,0.28); color: #cbd2ff; font-family: system-ui, sans-serif;
+        font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+        padding: 8px 16px; border-radius: 999px; cursor: pointer;
+      }
+      .athleva-logo-svg { width: min(52vw, 210px); height: auto; overflow: visible; filter: drop-shadow(0 0 22px rgba(122,77,255,0.55)); }
+      .athleva-arch { fill: none; stroke: url(#ath-g1); stroke-width: 38; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ath-draw 1.4s cubic-bezier(0.6,0,0.2,1) forwards; }
+      .athleva-foot { fill: url(#ath-g3); opacity: 0; animation: ath-foot 0.75s 0.9s ease-out forwards; }
+      .athleva-fl { transform: translateX(-44px); }
+      .athleva-fr { transform: translateX(44px); }
+      .athleva-leaf { fill: url(#ath-g2); transform-origin: 200px 190px; transform: scale(0); opacity: 0; animation: ath-pop 0.65s 1.45s cubic-bezier(0.2,1.6,0.4,1) forwards, ath-pulse 2.2s 2.15s ease-in-out infinite; }
+      .athleva-word { display: flex; margin-top: 12px; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(32px,9vw,60px); letter-spacing: 0.14em; }
+      .athleva-word span { display: inline-block; opacity: 0; transform: translateY(18px); background: linear-gradient(90deg,#b06bff,#27e6ff); -webkit-background-clip: text; background-clip: text; color: transparent; animation: ath-rise 0.55s calc(1.95s + var(--i)*0.085s) ease-out forwards; }
+      .athleva-tag { margin-top: 10px; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase; color: #9aa3ff; opacity: 0; transform: translateY(10px); animation: ath-rise 0.7s 2.85s ease-out forwards; }
+      @keyframes ath-draw { to { stroke-dashoffset: 0; } }
+      @keyframes ath-foot { to { opacity: 1; transform: translateX(0); } }
+      @keyframes ath-pop { to { opacity: 1; transform: scale(1); } }
+      @keyframes ath-pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+      @keyframes ath-rise { to { opacity: 1; transform: translateY(0); } }
+    </style>
+  </head>
+  <body class="bg-[#03041a] text-white">
+    <div id="athleva-splash" role="dialog" aria-modal="true" aria-label="ATHLEVA intro">
+      <button type="button" class="athleva-skip" id="athleva-skip-btn">Skip</button>
+      <svg class="athleva-logo-svg" viewBox="40 40 320 300" role="img" aria-label="ATHLEVA logo mark">
+        <defs>
+          <linearGradient id="ath-g1" gradientUnits="userSpaceOnUse" x1="70" y1="300" x2="330" y2="300">
+            <stop offset="0" stop-color="#4a14ff" /><stop offset="0.5" stop-color="#ff3df0" /><stop offset="1" stop-color="#4f7dff" />
+          </linearGradient>
+          <linearGradient id="ath-g2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2dfcff" /><stop offset="1" stop-color="#00c6ff" />
+          </linearGradient>
+          <linearGradient id="ath-g3" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#00e5ff" /><stop offset="1" stop-color="#1b4fd8" />
+          </linearGradient>
+        </defs>
+        <path class="athleva-arch" pathLength="1" d="M82 312 C112 222 150 118 182 84 Q200 66 218 84 C250 118 288 222 318 312" />
+        <path class="athleva-leaf" d="M200 148 Q228 188 200 232 Q172 188 200 148Z" />
+        <g class="athleva-foot athleva-fl"><path d="M172 232 C176 276 150 298 98 306 C122 330 182 328 208 276 Z" /></g>
+        <g class="athleva-foot athleva-fr"><path transform="translate(400 0) scale(-1 1)" d="M172 232 C176 276 150 298 98 306 C122 330 182 328 208 276 Z" /></g>
+      </svg>
+      <div class="athleva-word">
+        <span style="--i:0">A</span><span style="--i:1">T</span><span style="--i:2">H</span><span style="--i:3">L</span><span style="--i:4">E</span><span style="--i:5">V</span><span style="--i:6">A</span>
+      </div>
+      <div class="athleva-tag">Train. Rise. Elevate.</div>
+    </div>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        var splash = document.getElementById('athleva-splash');
+        if (!splash || document.documentElement.classList.contains('athleva-no-splash')) { if (splash) splash.remove(); return; }
+        var start = Date.now(), loaded = document.readyState === 'complete', done = false;
+        function finish() {
+          if (done) return; done = true;
+          try { sessionStorage.setItem('athleva_splash_seen', '1'); } catch (e) {}
+          document.documentElement.classList.remove('athleva-splash-lock');
+          splash.classList.add('is-leaving');
+          setTimeout(function () { if (splash && splash.parentNode) splash.remove(); }, 800);
+        }
+        function check() {
+          if (done || !loaded) return;
+          var wait = Math.max(3000, 3800) - (Date.now() - start);
+          wait <= 0 ? finish() : setTimeout(finish, wait);
+        }
+        document.getElementById('athleva-skip-btn').addEventListener('click', finish);
+        loaded ? check() : window.addEventListener('load', function () { loaded = true; check(); }, { once: true });
+      })();
+    </script>
+  </body>
+</html>
